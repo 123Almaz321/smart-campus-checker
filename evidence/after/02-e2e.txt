@@ -3,7 +3,7 @@ $ npm run e2e
 > smart-campus-checker@1.0.0 e2e
 > node test/e2e.mjs
 
-UI tests passed: 8 / 8 (Chrome 153.0.8010.12, 2026-12-03T10:43:40.851Z)
+UI tests passed: 8 / 8 (Chrome 153.0.8010.12, 2026-12-03T10:44:51.770Z)
 T1 | valid free interval | input 15:00 + 60 min | expected AVAILABLE | observed AVAILABLE: "15:00–16:00 is free." | PASS
 T2 | overlap with existing booking | input 10:30 + 60 min | expected OVERLAP | observed OVERLAP: "Overlaps "Intro Physics Lecture" (10:00–11:00)." | PASS
 T3 | blocked room | input 15:00 + 60 min, blocked | expected ROOM_BLOCKED | observed ROOM_BLOCKED: "The room is blocked (maintenance)." | PASS
