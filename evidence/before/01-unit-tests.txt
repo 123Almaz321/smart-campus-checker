@@ -1,0 +1,95 @@
+$ git rev-parse --short HEAD
+31a22cc
+$ npm test
+
+> smart-campus-checker@1.0.0 test
+> node --test "test/*.test.js"
+
+TAP version 13
+# Subtest: T1 valid free interval 15:00 + 60 -> Available
+ok 1 - T1 valid free interval 15:00 + 60 -> Available
+  ---
+  duration_ms: 1.847861
+  type: 'test'
+  ...
+# Subtest: T2 overlap 10:30 + 60 -> Unavailable (OVERLAP)
+ok 2 - T2 overlap 10:30 + 60 -> Unavailable (OVERLAP)
+  ---
+  duration_ms: 0.450229
+  type: 'test'
+  ...
+# Subtest: T3 blocked room 15:00 + 60 -> Unavailable (ROOM_BLOCKED)
+ok 3 - T3 blocked room 15:00 + 60 -> Unavailable (ROOM_BLOCKED)
+  ---
+  duration_ms: 0.16485
+  type: 'test'
+  ...
+# Subtest: T4 duration 0 -> validation error
+ok 4 - T4 duration 0 -> validation error
+  ---
+  duration_ms: 0.126934
+  type: 'test'
+  ...
+# Subtest: T5 duration 121 -> validation error
+ok 5 - T5 duration 121 -> validation error
+  ---
+  duration_ms: 0.210213
+  type: 'test'
+  ...
+# Subtest: T6 past start 08:00 + 30 -> validation error
+ok 6 - T6 past start 08:00 + 30 -> validation error
+  ---
+  duration_ms: 0.226174
+  type: 'test'
+  ...
+# Subtest: T7 adjacent 11:00 + 120 (ends 13:00) -> Available
+ok 7 - T7 adjacent 11:00 + 120 (ends 13:00) -> Available
+  ---
+  duration_ms: 0.310223
+  type: 'test'
+  ...
+# Subtest: T8 booking data unchanged after all checks
+ok 8 - T8 booking data unchanged after all checks
+  ---
+  duration_ms: 0.491712
+  type: 'test'
+  ...
+# Subtest: AC1 start equal to current time (09:00) is not in the future
+ok 9 - AC1 start equal to current time (09:00) is not in the future
+  ---
+  duration_ms: 0.301385
+  type: 'test'
+  ...
+# Subtest: AC2 duration 120 is allowed, 1 is allowed, -5 is rejected
+ok 10 - AC2 duration 120 is allowed, 1 is allowed, -5 is rejected
+  ---
+  duration_ms: 0.382834
+  type: 'test'
+  ...
+# Subtest: AC3 a booking ending exactly when another starts does not overlap (09:30 + 30)
+ok 11 - AC3 a booking ending exactly when another starts does not overlap (09:30 + 30)
+  ---
+  duration_ms: 0.156589
+  type: 'test'
+  ...
+# Subtest: AC6 empty or malformed input gets an understandable message
+ok 12 - AC6 empty or malformed input gets an understandable message
+  ---
+  duration_ms: 0.135359
+  type: 'test'
+  ...
+# Subtest: Booking must end by 24:00
+ok 13 - Booking must end by 24:00
+  ---
+  duration_ms: 0.079765
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 100.882636

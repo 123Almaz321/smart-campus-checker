@@ -1,0 +1,11 @@
+$ node test/dast.mjs
+form | payload "<img src=x onerror=alert(1)>" | reasonCode INVALID_INPUT | injected elements 0 | dialogs 0 | message "Enter a start time in HH:MM format, for example 11:00."
+url  | payload "<img src=x onerror=alert(1)>" | reasonCode INVALID_INPUT | injected elements 0 | dialogs 0 | message "Enter a start time in HH:MM format, for example 11:00."
+form | payload "\"><script>alert(2)</script>" | reasonCode INVALID_INPUT | injected elements 0 | dialogs 0 | message "Enter a start time in HH:MM format, for example 11:00."
+url  | payload "\"><script>alert(2)</script>" | reasonCode INVALID_INPUT | injected elements 0 | dialogs 0 | message "Enter a start time in HH:MM format, for example 11:00."
+form | payload "javascript:alert(3)" | reasonCode INVALID_INPUT | injected elements 0 | dialogs 0 | message "Enter a start time in HH:MM format, for example 11:00."
+url  | payload "javascript:alert(3)" | reasonCode INVALID_INPUT | injected elements 0 | dialogs 0 | message "Enter a start time in HH:MM format, for example 11:00."
+form | payload "' OR 1=1 --" | reasonCode INVALID_INPUT | injected elements 0 | dialogs 0 | message "Enter a start time in HH:MM format, for example 11:00."
+url  | payload "' OR 1=1 --" | reasonCode INVALID_INPUT | injected elements 0 | dialogs 0 | message "Enter a start time in HH:MM format, for example 11:00."
+CSP meta: default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'
+Injected inline <script> executed: false (CSP violations reported: 1)

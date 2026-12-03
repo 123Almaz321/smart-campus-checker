@@ -1,9 +1,14 @@
-UI tests passed: 8 / 8 (Chrome 153.0.8010.12, 2026-12-03T10:43:02.814Z)
+$ npm run e2e
+
+> smart-campus-checker@1.0.0 e2e
+> node test/e2e.mjs
+
+UI tests passed: 8 / 8 (Chrome 153.0.8010.12, 2026-12-03T10:43:40.851Z)
 T1 | valid free interval | input 15:00 + 60 min | expected AVAILABLE | observed AVAILABLE: "15:00–16:00 is free." | PASS
 T2 | overlap with existing booking | input 10:30 + 60 min | expected OVERLAP | observed OVERLAP: "Overlaps "Intro Physics Lecture" (10:00–11:00)." | PASS
 T3 | blocked room | input 15:00 + 60 min, blocked | expected ROOM_BLOCKED | observed ROOM_BLOCKED: "The room is blocked (maintenance)." | PASS
 T4 | duration = 0 | input 15:00 + 0 min | expected INVALID_DURATION | observed INVALID_DURATION: "Duration must be more than 0 and at most 120 minutes." | PASS
-T5 | duration = 121 | input 15:00 + 121 min | expected INVALID_DURATION | observed INVALID_DURATION: "Duration must be more than 0 and at most 120 minutes." | PASS
+T5 | duration = 121 | input 15:00 + 121 min | expected INVALID_DURATION | observed INVALID_DURATION: "Duration 121 minutes is too long. The maximum is 120 minutes, so enter 120 or less." | PASS
 T6 | past start time | input 08:00 + 30 min | expected PAST_START | observed PAST_START: "Start time must be in the future (after 09:00)." | PASS
 T7 | adjacent non-overlapping interval | input 11:00 + 120 min | expected AVAILABLE | observed AVAILABLE: "11:00–13:00 is free." | PASS
 T8 | booking data unchanged after checks | bookings list before vs after 7 checks | expected identical | observed identical | PASS

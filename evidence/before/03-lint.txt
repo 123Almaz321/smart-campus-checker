@@ -1,0 +1,2 @@
+$ npx eslint src  (npm run lint)
+exit code: 0
