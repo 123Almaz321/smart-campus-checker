@@ -96,3 +96,10 @@ test('Regression #2: duration 121 is rejected with a message that names 121 and 
   assert.equal(check('15:00', '120').available, true);
   assert.equal(snapshot(), before);
 });
+
+test('Regression #2: a huge duration from the URL is rejected without printing Infinity', () => {
+  const r = check('15:00', '9'.repeat(400));
+  assert.equal(r.reasonCode, 'INVALID_DURATION');
+  assert.doesNotMatch(r.message, /Infinity|e\+/);
+  assert.match(r.message, /\b120\b/);
+});

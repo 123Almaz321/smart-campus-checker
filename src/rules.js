@@ -77,7 +77,8 @@
     }
     if (duration > MAX_DURATION_MINUTES) {
       return result(false, REASON.INVALID_DURATION,
-        'Duration ' + duration + ' minutes is too long. The maximum is ' + MAX_DURATION_MINUTES +
+        (Number.isSafeInteger(duration) ? 'Duration ' + duration + ' minutes' : 'This duration') +
+        ' is too long. The maximum is ' + MAX_DURATION_MINUTES +
         ' minutes, so enter ' + MAX_DURATION_MINUTES + ' or less.');
     }
     if (start + duration > DAY_END) {
