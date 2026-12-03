@@ -71,9 +71,14 @@
       return result(false, REASON.PAST_START,
         'Start time must be in the future (after ' + formatTime(now) + ').');
     }
-    if (duration <= 0 || duration > MAX_DURATION_MINUTES) { // AC2
+    if (duration <= 0) { // AC2
       return result(false, REASON.INVALID_DURATION,
         'Duration must be more than 0 and at most ' + MAX_DURATION_MINUTES + ' minutes.');
+    }
+    if (duration > MAX_DURATION_MINUTES) {
+      return result(false, REASON.INVALID_DURATION,
+        'Duration ' + duration + ' minutes is too long. The maximum is ' + MAX_DURATION_MINUTES +
+        ' minutes, so enter ' + MAX_DURATION_MINUTES + ' or less.');
     }
     if (start + duration > DAY_END) {
       return result(false, REASON.INVALID_INPUT, 'The booking must end by 24:00.');
