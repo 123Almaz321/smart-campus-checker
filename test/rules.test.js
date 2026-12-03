@@ -85,3 +85,14 @@ test('AC6 empty or malformed input gets an understandable message', () => {
 test('Booking must end by 24:00', () => {
   assert.equal(check('23:30', '60').reasonCode, 'INVALID_INPUT');
 });
+
+test('Regression #2: duration 121 is rejected with a message that names 121 and the 120-minute limit', () => {
+  const before = snapshot();
+  const r = check('15:00', '121');
+  assert.equal(r.available, false);
+  assert.equal(r.reasonCode, 'INVALID_DURATION');
+  assert.match(r.message, /\b121 minutes\b/);
+  assert.match(r.message, /\b120\b/);
+  assert.equal(check('15:00', '120').available, true);
+  assert.equal(snapshot(), before);
+});
