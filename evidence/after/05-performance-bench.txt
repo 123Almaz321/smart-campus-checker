@@ -1,0 +1,6 @@
+baseline 223 ms per 1,000,000 checks
+branch 236 ms per 1,000,000 checks
+baseline 228 ms per 1,000,000 checks
+branch 259 ms per 1,000,000 checks
+baseline 224 ms per 1,000,000 checks
+branch 272 ms per 1,000,000 checks
