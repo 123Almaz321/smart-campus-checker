@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Smart Campus — Room Availability Checker</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <main class="card">
+    <header>
+      <h1>Smart Campus Room Availability Checker</h1>
+      <p class="sub">Code-based version · fictional data only · no login, no database</p>
+    </header>
+
+    <section class="room">
+      <h2 id="room-name">Room</h2>
+      <p class="muted">Current time (fictional): <strong id="now">09:00</strong></p>
+      <h3>Existing bookings</h3>
+      <ul id="bookings" class="bookings"></ul>
+    </section>
+
+    <form id="form" novalidate>
+      <div class="row">
+        <label>Start time (HH:MM)
+          <input id="start" name="start" type="text" inputmode="numeric" placeholder="11:00" autocomplete="off" maxlength="5">
+        </label>
+        <label>Duration (minutes)
+          <input id="duration" name="duration" type="text" inputmode="numeric" placeholder="60" autocomplete="off" maxlength="4">
+        </label>
+      </div>
+      <label class="check"><input id="blocked" type="checkbox"> Room is blocked (maintenance)</label>
+      <button type="submit" id="check">Check availability</button>
+    </form>
+
+    <section id="result" class="result" hidden aria-live="polite">
+      <strong id="result-title"></strong>
+      <p id="result-message"></p>
+      <code id="result-code"></code>
+    </section>
+
+    <footer class="muted">Checking never creates or changes bookings.</footer>
+  </main>
+  <script src="src/rules.js"></script>
+  <script src="src/ui.js"></script>
+</body>
+</html>
